@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Categorías{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Categorías</h1>
+
+<div class="categorias-grid">
+    {% for categoria in categorias %}
+        <a href="{% url 'productos_por_categoria' categoria.slug %}" class="categoria-card">
+            <h5>{{ categoria.nombre }}</h5>
+        </a>
+    {% empty %}
+        <p>No hay categorías creadas.</p>
+    {% endfor %}
+</div>
+{% endblock %}

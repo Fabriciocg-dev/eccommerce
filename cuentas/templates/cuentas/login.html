@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center mb-4">Iniciar sesión</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label">Usuario</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button class="btn" style="width: 100%;">Ingresar</button>
+    </form>
+
+    <p class="text-center mt-2">
+        ¿No tienes cuenta? <a href="/cuentas/registro/">Regístrate aquí</a>
+    </p>
+</div>
+{% endblock %}

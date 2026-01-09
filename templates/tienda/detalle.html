@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+
+<div class="producto-detalle">
+    <div>
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% else %}
+            <img src="https://via.placeholder.com/500x400" alt="Producto sin imagen">
+        {% endif %}
+    </div>
+
+    <div class="producto-info">
+        <h1>{{ producto.nombre }}</h1>
+        <span class="precio">${{ producto.precio }}</span>
+
+        <p>{{ producto.descripcion }}</p>
+
+        <p><strong>Stock disponible:</strong> {{ producto.stock }}</p>
+
+        <button class="btn">Agregar al carrito</button>
+    </div>
+</div>
+
+{% endblock %}

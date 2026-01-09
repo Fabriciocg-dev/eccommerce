@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Tienda{% endblock %}
+
+{% block content %}
+
+<h1>Bienvenido a nuestra tienda</h1>
+<p>Elige entre nuestras mejores categorías y productos.</p>
+
+<hr>
+
+<h2>Productos Destacados</h2>
+
+<div class="grid">
+    {% for producto in productos %}
+        <div class="card">
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+            <h3>{{ producto.nombre }}</h3>
+            <p>${{ producto.precio|floatformat:0 }} CLP</p>
+            <a href="/producto/{{ producto.id }}/">Ver más</a>
+        </div>
+    {% empty %}
+        <p>No hay productos disponibles.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
